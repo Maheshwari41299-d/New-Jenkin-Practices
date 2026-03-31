@@ -18,18 +18,18 @@ public class BrowserManager {
         switch (browserName.toLowerCase().trim()) {
 
         case "chrome":
-        	ChromeOptions copt= DriverOptions.getChromeOptions(false, true);
+        	ChromeOptions copt= DriverOptions.getChromeOptions(headLessValue, incognitoValue);
         			threadDriver.set(new ChromeDriver(copt));
             break;
 
         case "firefox":
-        	FirefoxOptions fpt= DriverOptions.getFirefoxOptions(true, true);
+        	FirefoxOptions fpt= DriverOptions.getFirefoxOptions(headLessValue, incognitoValue);
         	threadDriver.set(new FirefoxDriver(fpt));
         	
             break;
 
         case "edge":
-        	EdgeOptions eopt= DriverOptions.getEdgeOptions(true, true);
+        	EdgeOptions eopt= DriverOptions.getEdgeOptions(headLessValue, incognitoValue);
         	threadDriver.set(new EdgeDriver(eopt));
             break;
 

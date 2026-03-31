@@ -42,18 +42,15 @@ public class BaseTest {
 			Logger.info("Launching the browser"+browserNamexml+"with headless mode"+headlessmodexml+"and private mode as"+ privatemodexml+"");
         rcd = new ReadConfigData();
         manager =new BrowserManager();
-        String browser= System.getProperty("browser",browserNamexml);
-        String headless= System.getProperty("headless",headlessmodexml);
-        String incognito = System.getProperty("incognito",privatemodexml);
-        if(browserNamexml != null) {
-        	rcd.prop.setProperty("browsername",browserNamexml);
-        }
-        if(headlessmodexml !=null) {
-        	rcd.prop.setProperty("headless",headlessmodexml);
-        }
-        if(privatemodexml != null) {
-        	rcd.prop.setProperty("incognito",privatemodexml);
-        }
+        String browser = System.getProperty("browser", browserNamexml);
+        String headless = System.getProperty("headless", headlessmodexml);
+        String incognito = System.getProperty("incognito", privatemodexml);
+
+       
+        rcd.prop.setProperty("browsername", browser);
+        rcd.prop.setProperty("headless", headless);
+        rcd.prop.setProperty("incognito", incognito);
+
         boolean headLessValue = Boolean.parseBoolean(rcd.getProperty("headless"));
         boolean incognitoValue = Boolean.parseBoolean(rcd.getProperty("incognito"));
         manager = new BrowserManager();
